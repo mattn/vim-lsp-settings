@@ -55,7 +55,7 @@ To install Language Server, you need to open the source file. The filetype
 should be set correctly. Then |:LspInstallServer|. |:LspInstallServer| can be
 taken an argument for the name of Language Server installable.
 >
- :LspInstallServer pyls
+ :LspInstallServer pylsp
 <
 If you want to update Language Server, please do |:LspInstallServer| again.
 
@@ -64,7 +64,7 @@ UNINSTALL LANGUAGE SERVER                                  *:LspUninstallServer*
 
 To uninstall Language Server, do |:LspUninstallServer|.
 >
- :LspUninstallServer pyls
+ :LspUninstallServer pylsp
 <
 ==============================================================================
 CONFIGURATION                                   *vim-lsp-settings-configuration*
