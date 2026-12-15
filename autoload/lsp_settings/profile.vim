@@ -1,5 +1,5 @@
 function! s:filter_deny_keys(settings) abort
-  let l:deny_keys = get(g:, 'lsp_settings_deny_local_keys', ['cmd'])
+  let l:deny_keys = get(g:, 'lsp_settings_deny_local_keys', ['cmd', 'args', 'env'])
   if empty(l:deny_keys)
     return
   endif
@@ -7,15 +7,10 @@ function! s:filter_deny_keys(settings) abort
     if v:t_dict !=# type(l:setting)
       continue
     endif
-    for l:v in values(l:setting)
-      if v:t_dict !=# type(l:v)
-        continue
+    for l:deny in l:deny_keys
+      if has_key(l:setting, l:deny)
+        call remove(l:setting, l:deny)
       endif
-      for l:deny in l:deny_keys
-        if has_key(l:v, l:deny)
-          call remove(l:v, l:deny)
-        endif
-      endfor
     endfor
   endfor
 endfunction

@@ -155,11 +155,13 @@ g:lsp_settings_global_settings_dir
 
                                               *g:lsp_settings_deny_local_keys*
 g:lsp_settings_deny_local_keys
-  Default: ['cmd']
+  Default: ['cmd', 'args', 'env']
   vim-lsp-settings load local settings from .vim-lsp-settings but it might be
   dangerous when the git repository contains the directory same named.
   This variable is specified name of settings like 'cmd' to drop items in the
-  settings.
+  settings. The keys are removed from each server entry (including "*") of
+  the local settings.json. Keys that affect the launched process ('cmd',
+  'args' and 'env') should be kept in this list.
 
                                                  *g:lsp_settings_filetype_xxx*
 g:lsp_settings_filetype_xxx
