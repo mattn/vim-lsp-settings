@@ -141,6 +141,24 @@
       ]
     }
   ],
+  "blood": [
+    {
+      "command": "blood",
+      "url": "https://blood-lang.org/",
+      "description": "Blood language server (blood lsp), included in the Blood toolchain",
+      "requires": [],
+      "vim_plugin": {
+        "extensions": [
+          "blood"
+        ],
+        "name": "shmup/blood-lang.vim"
+      },
+      "root_uri_patterns": [
+        "workspace.blood",
+        "package.blood"
+      ]
+    }
+  ],
   "bzl": [
     {
       "command": "starpls",
