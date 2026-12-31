@@ -451,13 +451,13 @@ But if you have not installed `hie` yet, you can install it by following [these 
 
 ### [golangci-lint-langserver](https://github.com/nametake/golangci-lint-langserver) (Go)
 
-To use older version `golangci-lint`, please run `:LspSettingsGlobalEdit` and put bellow configuration.
+The default command needs `golangci-lint` v2. To use v1, please run `:LspSettingsGlobalEdit` and put the configuration below.
 
 ```json5
 "golangci-lint-langserver": {
     "initialization_options": {
         "command": [
-            "golangci-lint", "run", "--enable-all", "--disable", "lll", "--out-format", "json"
+            "golangci-lint", "run", "--enable-all", "--disable", "lll", "--out-format", "json", "--issues-exit-code=1"
         ]
     }
 }
