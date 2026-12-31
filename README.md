@@ -87,6 +87,7 @@ You can change the directory to install servers by set `g:lsp_settings_servers_d
 | Astro             | oxlint                              |    Yes    |      Yes      |
 | Astro             | oxfmt                               |    Yes    |      Yes      |
 | Bash              | bash-language-server                |    Yes    |      Yes      |
+| Blood             | blood                               |    No     |      No       |
 | C#                | omnisharp                           |    Yes    |      Yes      |
 | C/C++             | clangd                              |    Yes    |      Yes      |
 | COBOL             | cobol-language-support              |    Yes    |      Yes      |
@@ -348,6 +349,16 @@ let g:lsp_settings = {
 ```
 
 For detailed configuration options, please refer to the [`bacon-ls` configuration documentation](https://github.com/crisidev/bacon-ls/blob/main/README.md#configuration).
+
+### [blood](https://blood-lang.org/) (Blood)
+
+Install the [Blood toolchain](https://github.com/anomalyco/blood#get-started) and add `blood` to your `$PATH`; `blood lsp` is used as the language server.
+
+Vim does not detect `*.blood` files by itself. Install a plugin such as [shmup/blood-lang.vim](https://github.com/shmup/blood-lang.vim), or add this to your vimrc:
+
+```vim
+autocmd BufNewFile,BufRead *.blood setfiletype blood
+```
 
 ### deno (TypeScript)
 
