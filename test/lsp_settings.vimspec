@@ -84,6 +84,31 @@ Describe lsp_settings
         End
     End
 
+    Describe Svelte executable
+        It should find the npm binary and still prefer the installed wrapper
+            let l:dir = tempname()
+            let l:oldpath = $PATH
+            let l:ext = has('win32') ? '.cmd' : ''
+            try
+                call mkdir(l:dir, 'p')
+                let $PATH = l:dir
+                for l:name in ['svelteserver', 'svelte-language-server']
+                    let l:bin = l:dir . '/' . l:name . l:ext
+                    call writefile([has('win32') ? '@echo off' : '#!/bin/sh'], l:bin)
+                    if !has('win32')
+                        call setfperm(l:bin, 'rwxr-xr-x')
+                    endif
+                    let l:cmd = lsp_settings#server_command('svelte-language-server')
+                    Assert Equals(fnamemodify(l:cmd[0], ':t'), l:name . l:ext)
+                    Assert Equals(l:cmd[1:], ['--stdio'])
+                endfor
+            finally
+                let $PATH = l:oldpath
+                call delete(l:dir, 'rf')
+            endtry
+        End
+    End
+
     Describe lsp_settings#init
         It should setup commands and autocmds.
             if !exists('*lsp#register_server')
