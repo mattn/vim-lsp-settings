@@ -3,7 +3,7 @@
 set -e
 os=$(uname -s | tr "[:upper:]" "[:lower:]")
 platform="ubuntu"
-version="0.7"
+version="0.11"
 
 case $os in
 linux)
@@ -20,7 +20,7 @@ esac
 
 curl -L -o "qmlls-${platform}.zip" "https://github.com/TheQtCompanyRnD/qmlls-workflow/releases/download/${version}/qmlls-${platform}-${version}.zip"
 
-tar -xf "qmlls-${platform}.zip" qmlls
+unzip "qmlls-${platform}.zip" qmlls
 rm "qmlls-${platform}.zip"
 chmod +x qmlls
 

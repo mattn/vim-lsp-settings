@@ -7,8 +7,8 @@ if not %PROCESSOR_ARCHITECTURE%==AMD64 (
   exit /b 1
 )
 
-set version=262.2310.0
+set version=271.6135.0
 
-curl -L -o server.zip "https://download-cdn.jetbrains.com/kotlin-lsp/%version%/kotlin-lsp-%version%-win-x64.zip"
+curl -L -o server.zip "https://download.jetbrains.com/language-server/kotlin-server/%version%/kotlin-server-%version%.win.zip"
 call "%~dp0\run_unzip.cmd" server.zip
 del server.zip
